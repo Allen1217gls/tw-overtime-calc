@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台灣加班費與特休折現試算｜2027 最低工資月薪 30,900 元</title>
+<meta name="description" content="免費試算台灣平日與休息日加班費、國定假日出勤雙倍薪、特休沒休完折現，依勞動基準法精確公式，月薪除以240換算時薪。">
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header><div><h1>加班費與特休折現試算</h1><p class="sub">2027 年最低工資：月薪 30,900 元、時薪 205 元（勞動部公告，2027 年 1 月 1 日起實施）。</p></div>
+<button id="themeBtn" aria-label="切換深色淺色">🌓 自動</button></header>
+<nav class="tabs"><button data-t="1" class="on">加班費</button><button data-t="2">國定假日</button><button data-t="3">特休折現</button></nav>
+
+<section id="tab-1" class="tabpage"><div class="card"><h2>平日與休息日加班費</h2>
+<label>薪資方式</label><select id="payType"><option value="monthly">月薪</option><option value="hourly">時薪</option></select>
+<label>月薪或時薪（元）</label><input id="payAmt" type="number" inputmode="decimal" value="30900">
+<label>加班種類</label><select id="dayType"><option value="weekday">平日加班</option><option value="rest">休息日出勤</option></select>
+<label>加班小時數</label><input id="otHours" type="number" inputmode="decimal" value="3">
+<button class="calc" id="c1">開始試算</button><p class="result" id="r1"></p></div>
+<div class="card"><h2>法規白話說明</h2><p class="sub">月薪換算平日每小時工資額＝月薪 ÷ 240。平日加班前 2 小時按 4/3 倍（約 1.34 倍）、之後按 5/3 倍（約 1.67 倍）；休息日出勤第 9 小時起按 8/3 倍（約 2.67 倍）。</p>
+<details><summary>月薪為什麼除以 240？</summary>勞動部公式：每月正常工時以 240 小時換算平日每小時工資額，再乘加班倍率。</details>
+<details><summary>休息日加班怎麼算？</summary>前 2 小時 4/3 倍、第 3 到 8 小時 5/3 倍、第 9 小時起 8/3 倍。</details>
+<details><summary>加班費可以換補休嗎？</summary>經勞工同意可換補休，期限與方式依勞資約定，逾期未休應折算工資。</details></div></section>
+
+<section id="tab-2" class="tabpage hidden"><div class="card"><h2>國定假日出勤雙倍薪</h2>
+<label>月薪（元）</label><input id="hMonthly" type="number" inputmode="decimal" value="30900">
+<label>當日出勤工時（小時）</label><input id="hHours" type="number" inputmode="decimal" value="10">
+<button class="calc" id="c2">開始試算</button><p class="result" id="r2"></p></div>
+<div class="card"><h2>法規白話說明</h2><p class="sub">國定假日出勤，8 小時內除月薪照領外，再加發一日工資（月薪 ÷ 30）；超過 8 小時，第 9 到 10 小時按 4/3 倍、第 11 到 12 小時按 5/3 倍另計加班費。</p>
+<details><summary>只上班 4 小時也加發一日嗎？</summary>月薪制勞工在 8 小時內出勤，加發一日工資，不按實際時數比例縮減。</details>
+<details><summary>國定假日可以強迫上班嗎？</summary>雇主要求出勤應徵得勞工同意，並加倍發給工資。</details>
+<details><summary>假日調移怎麼算？</summary>經勞資協商調移的休假日，依調移後性質判斷，出勤前先確認當天是國定假日還是工作日。</details></div></section>
+
+<section id="tab-3" class="tabpage hidden"><div class="card"><h2>特休沒休完折現</h2>
+<label>月薪（元）</label><input id="lMonthly" type="number" inputmode="decimal" value="30900">
+<label>剩餘特休天數</label><input id="lDays" type="number" inputmode="decimal" value="5">
+<button class="calc" id="c3">開始試算</button><p class="result" id="r3"></p></div>
+<div class="card"><h2>年資對應特休天數速查</h2><table>
+<tr><th>年資</th><th>特休天數</th></tr>
+<tr><td>6 個月以上未滿 1 年</td><td>3 天</td></tr>
+<tr><td>1 年以上未滿 2 年</td><td>7 天</td></tr>
+<tr><td>2 年以上未滿 3 年</td><td>10 天</td></tr>
+<tr><td>3 年以上未滿 5 年</td><td>14 天</td></tr>
+<tr><td>5 年以上未滿 10 年</td><td>15 天</td></tr>
+<tr><td>10 年以上</td><td>每滿 1 年加 1 天，最多 30 天</td></tr></table>
+<p class="sub">未休完特休折現＝月薪 ÷ 30 × 剩餘天數。年度終結或契約終止時未休天數應折算工資。</p>
+<details><summary>特休沒休完會被吃掉嗎？</summary>不會直接消失，依法應折算工資；經勞資協商可遞延，遞延後仍未休也要折現。</details>
+<details><summary>離職時特休怎麼算？</summary>契約終止時未休天數折算工資發給。</details>
+<details><summary>特休可以只休半天嗎？</summary>可以，排休方式由勞工排定，雇主僅能基於經營急迫需求協商調整。</details></div></section>
+
+<div class="ad">廣告版位預留（不干擾試算按鍵）</div>
+<footer><a href="about.html">關於本站</a>｜<a href="disclaimer.html">免責聲明</a>｜<a href="privacy.html">隱私權政策</a>
+<br>試算結果僅供參考，實際金額以勞動契約與主管機關認定為準。</footer>
+</div><script src="app.js"></script></body></html>
